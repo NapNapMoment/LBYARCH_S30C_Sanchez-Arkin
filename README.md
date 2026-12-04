@@ -11,3 +11,9 @@ Correctness check C vs x86 (2^24)
 
 Correctness check C vs x86 (2^28)
 <img width="780" height="658" alt="Screenshot From 2026-12-04 23-48-59" src="https://github.com/user-attachments/assets/a5b84512-6165-479e-9405-d0073aa195a9" />
+
+command (Linux)
+nasm -f elf64 -g -F dwarf vector_asm.asm -o vector_asm.o
+gcc -O2 -Wall -Wextra -g -c vector_c.c -o vector_c.o
+gcc -O2 -Wall -Wextra -g -c main.c -o main.o
+gcc main.o vector_c.o vector_asm.o -lm -o saxpy_c_asm
